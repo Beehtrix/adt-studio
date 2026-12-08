@@ -22,14 +22,10 @@ export async function buildTailwindCss(
   // while element-level text-* utilities (utilities layer) keep priority.
   const suffix = typographyCss ? `\n${typographyCss}\n` : ""
 
-  // In Tauri sidecar mode, postcss/tailwindcss cannot run inside the pkg binary.
-  // bundle.mjs pre-builds tailwind_output.css into webAssetsDir before zipping.
-  const preBuilt = path.join(webAssetsDir, "tailwind_output.css")
-  if (fs.existsSync(preBuilt)) {
-    fs.copyFileSync(preBuilt, outputPath)
-    if (suffix) fs.appendFileSync(outputPath, suffix)
-    return
-  }
+  // Always compile for the book. A leftover webAssetsDir/tailwind_output.css
+  // used to be copied over this output, which let a stale, gitignored stylesheet
+  // silently replace the per-book CSS. Nothing generates that file any more, so
+  // there is no fallback to keep.
 
   // Dynamic imports to avoid issues if not installed
   const postcss = (await import("postcss")).default

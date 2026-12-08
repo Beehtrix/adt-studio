@@ -56,8 +56,6 @@ assets/adt/base.bundle.min.js
 assets/adt/base.bundle.min.js.map
 assets/adt/base.bundle.local.js
 assets/adt/activities.bundle.local.js
-assets/adt/tailwind_output.css
-assets/adt-resources.zip
 
 # Dev preview fixture — populated via `pnpm --filter @adt/runtime sample:sync`
 apps/adt-runtime/sample/
